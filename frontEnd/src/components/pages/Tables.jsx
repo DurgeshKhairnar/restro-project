@@ -2,9 +2,25 @@ import Search from '../Search.jsx';
 import { useDispatch , useSelector } from 'react-redux';
 import { useState , useEffect} from 'react';
 import {  createTableBooking } from '../../API/tableBooking.js';
+import { getTables } from '../../redux/slicer/tableSlicer.js';
+import { fetchTables } from '../../API/tables.js';
 import Table from '../Table.jsx';
 
     function Tables(){
+
+        const dispatch = useDispatch();
+            async function loadData(){
+                try{
+                  const data = await fetchTables();
+                  dispatch(getTables(data));
+                }catch (e){
+                    console.log(`error in loadtables ${e.message}`)
+                }
+            }
+        
+            useEffect(() => {
+                loadData();
+            },[dispatch])
 
         const tables = useSelector(state => state.tables.table);
 
