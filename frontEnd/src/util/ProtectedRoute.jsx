@@ -19,6 +19,7 @@ const ProtectedRoute = () => {
                 console.log(response.data.success);
 
                 if (response.data.success) {
+                    console.log('isSuccess',response.data.success)
                     setIsAuthenticated(true);
                 } else {
                     setIsAuthenticated(false);

@@ -61,94 +61,164 @@ function Dashboard() {
     }
 
     return (
-        <div className='flex min-h-screen w-full bg-gray-100 p-2 relative justify-between'>
+        <div className="min-h-screen w-full bg-gray-50 p-3 relative">
 
-            <div className='flex flex-col w-full m-1'>
+            <div className="flex flex-col xl:flex-row gap-5 w-full">
 
-                <Search />
+                {/* Product Section */}
+                <div className="flex flex-col flex-1 min-w-0 gap-5">
 
-                <Category />
+                    {/* Search Section */}
+                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+                        <Search />
+                    </div>
 
-                {/* Product List */}
-                <div className='w-full flex flex-wrap items-center justify-center'>
+                    {/* Category Section */}
+                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+                        <div className="flex items-center gap-2 mb-4">
+                            <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center">
+                                <i className="ri-apps-2-line text-xl text-amber-600"></i>
+                            </div>
 
-                    {products?.length > 0 ? (
+                            <div>
+                                <h2 className="font-bold text-gray-800">
+                                    Categories
+                                </h2>
+                                <p className="text-xs text-gray-500">
+                                    Explore food categories
+                                </p>
+                            </div>
+                        </div>
 
-                        products.map((itm, idx) => {
+                        <Category />
+                    </div>
 
-                            const isCart = carts?.find(
-                                item => item._id === itm._id
-                            );
+                    {/* Products Section */}
+                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
 
-                            return (
-                                <div
-                                    key={idx}
-                                    className='m-1 w-40 h-55 flex-col flex items-start justify-evenly p-2 border-2 border-gray-300 bg-white shadow-[0_0px_7px_rgba(0,0,0,0.15)] hover:border-amber-500 relative'
-                                >
+                        <div className="flex items-center justify-between mb-5">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                                    <i className="ri-restaurant-2-line text-xl text-amber-600"></i>
+                                </div>
 
-                                    <img
-                                        src={itm.productImage}
-                                        alt={itm.productName}
-                                        className='object-contain rounded-2xl h-25 mx-auto'
-                                    />
-
-                                    <p className='font-bold flex-wrap text-[15px]'>
-                                        {itm.productName}
+                                <div>
+                                    <h2 className="text-lg font-bold text-gray-800">
+                                        Food Items
+                                    </h2>
+                                    <p className="text-sm text-gray-500">
+                                        Select items and add them to your dish
                                     </p>
+                                </div>
+                            </div>
 
-                                    <p className='font-semibold flex-wrap text-amber-400 text-[13px]'>
-                                        {itm.price}
-                                    </p>
+                            <span className="bg-amber-100 text-amber-700 text-sm font-semibold px-3 py-1.5 rounded-full">
+                                {products?.length || 0} Items
+                            </span>
+                        </div>
 
-                                    {isCart ? (
+                        {/* Product List */}
+                        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
 
-                                        <div className='w-full p-1 rounded-2xl font-semibold bg-amber-200 cursor-pointer flex justify-between items-center'>
+                            {products?.length > 0 ? (
 
-                                            <button
-                                                className='p-1 bg-amber-400 text-white rounded-2xl w-10'
-                                                onClick={() => increment(itm._id)}
-                                            >
-                                                +
-                                            </button>
+                                products.map((itm, idx) => {
 
-                                            {isCart.count}
+                                    const isCart = carts?.find(
+                                        item => item._id === itm._id
+                                    );
 
-                                            <button
-                                                className='p-1 bg-amber-400 text-white rounded-2xl w-10'
-                                                onClick={() => decrement(itm._id)}
-                                            >
-                                                -
-                                            </button>
+                                    return (
+                                        <div
+                                            key={idx}
+                                            className="group flex flex-col bg-white rounded-2xl border border-gray-200 p-3 hover:border-amber-400 hover:shadow-md transition duration-200"
+                                        >
+
+                                            {/* Product Image */}
+                                            <div className="w-full h-36 rounded-xl bg-gray-50 flex items-center justify-center overflow-hidden mb-3">
+                                                <img
+                                                    src={itm.productImage}
+                                                    alt={itm.productName}
+                                                    className="object-contain w-full h-full p-2 group-hover:scale-105 transition duration-300"
+                                                />
+                                            </div>
+
+                                            {/* Product Details */}
+                                            <div className="flex-1">
+                                                <p className="font-bold text-gray-800 text-sm line-clamp-2 min-h-10">
+                                                    {itm.productName}
+                                                </p>
+
+                                                <p className="font-bold text-amber-600 text-base mt-2">
+                                                    ₹{itm.price}
+                                                </p>
+                                            </div>
+
+                                            {/* Cart Actions */}
+                                            <div className="mt-4">
+
+                                                {isCart ? (
+
+                                                    <div className="w-full flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl p-1">
+
+                                                        <button
+                                                            className="w-9 h-9 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold text-lg cursor-pointer transition"
+                                                            onClick={() => increment(itm._id)}
+                                                        >
+                                                            +
+                                                        </button>
+
+                                                        <span className="font-bold text-gray-800">
+                                                            {isCart.count}
+                                                        </span>
+
+                                                        <button
+                                                            className="w-9 h-9 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold text-lg cursor-pointer transition"
+                                                            onClick={() => decrement(itm._id)}
+                                                        >
+                                                            -
+                                                        </button>
+
+                                                    </div>
+
+                                                ) : (
+
+                                                    <button
+                                                        className="w-full flex items-center justify-center gap-2 bg-amber-100 hover:bg-amber-500 hover:text-white text-amber-700 font-semibold text-sm py-2.5 rounded-xl transition duration-200 cursor-pointer"
+                                                        onClick={() => addItems(itm)}
+                                                    >
+                                                        <i className="ri-add-line text-lg"></i>
+                                                        ADD to Dish
+                                                    </button>
+
+                                                )}
+
+                                            </div>
 
                                         </div>
+                                    );
 
-                                    ) : (
+                                })
 
-                                        <button
-                                            className='border-none w-full p-2 rounded-2xl font-semibold bg-amber-200 cursor-pointer active:bg-amber-600 active:text-white'
-                                            onClick={() => addItems(itm)}
-                                        >
-                                            ADD to Dish
-                                        </button>
+                            ) : (
 
-                                    )}
+                                emptyListIcon()
 
-                                </div>
-                            );
+                            )}
 
-                        })
-
-                    ) : (
-
-                        emptyListIcon()
-
-                    )}
+                        </div>
+                    </div>
 
                 </div>
 
-            </div>
+                {/* Cart Section */}
+                <div className="w-full xl:w-[380px] 2xl:w-[420px] shrink-0">
+                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-3 xl:sticky xl:top-4">
+                        <Carts isEdited={isEdited} orderId={orderId} />
+                    </div>
+                </div>
 
-            <Carts isEdited={isEdited} orderId={orderId} />
+            </div>
 
         </div>
     );
@@ -161,16 +231,20 @@ export default Dashboard;
 function emptyListIcon() {
 
     return (
-        <div className='w-full min-h-[70vh] flex flex-col items-center justify-center'>
+        <div className="col-span-full w-full min-h-[350px] flex flex-col items-center justify-center">
 
             <img
                 src={empty_items}
-                alt='Empty items'
-                className='object-contain h-30 w-30'
+                alt="Empty items"
+                className="object-contain h-36 w-36"
             />
 
-            <p className='font-bold text-gray-500 mt-2'>
-                Empty items List
+            <p className="font-bold text-gray-600 mt-3">
+                Empty Items List
+            </p>
+
+            <p className="text-sm text-gray-400 mt-1">
+                No food items available right now
             </p>
 
         </div>

@@ -1,112 +1,321 @@
-import toast , { Toaster } from 'react-hot-toast';
-import { useSelector , useDispatch } from 'react-redux';
-import { addCategory , getCategory  } from '../../.././redux/slicer/categorySlicer.js';
-import { useEffect , useState } from 'react';
-import { postCategory , fetchCategory ,  updateCategory , deleteCategory } from '../../../API/category.js';
 
-function AddCategory(){
+import toast, { Toaster } from 'react-hot-toast';
+import { useSelector, useDispatch } from 'react-redux';
+import { addCategory, getCategory } from '../../.././redux/slicer/categorySlicer.js';
+import { useEffect, useState } from 'react';
+import {
+    postCategory,
+    fetchCategory,
+    updateCategory,
+    deleteCategory
+} from '../../../API/category.js';
 
-    const [categoryName , setCategoryName ] = useState('');
-    const [isUpdate , setUpdate ] = useState(false);
-    const [id , setId ] = useState(0);
+function AddCategory() {
+
+    const [categoryName, setCategoryName] = useState('');
+    const [isUpdate, setUpdate] = useState(false);
+    const [id, setId] = useState(0);
 
     const category = useSelector(state => state.categorys.category);
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
-     async function loadData(){
-            try{
-                   const categoryData = await fetchCategory();
-                    dispatch(getCategory(categoryData));
-            }catch (e){
-                console.log(`useEff ${e.message}`)
-            }
+    async function loadData() {
+        try {
+            const categoryData = await fetchCategory();
+            dispatch(getCategory(categoryData));
+        } catch (e) {
+            console.log(`useEff ${e.message}`);
         }
+    }
+
     useEffect(() => {
         loadData();
-    },[dispatch]);
+    }, [dispatch]);
 
-    async function addCategoryData(){
-        try{
-               if(isUpdate){
-                    editCategory(categoryName)
-               }else{
-                    const data = await postCategory(categoryName);
-                    toast.success('Add category successfully')
-                    dispatch(addCategory(data));
-                    setCategoryName('')
-               }
-        }catch(e){
-                console.log(`addCategoryData ${e.message}`)
+    async function addCategoryData() {
+        try {
+            if (isUpdate) {
+                editCategory(categoryName);
+            } else {
+                const data = await postCategory(categoryName);
+                toast.success('Add category successfully');
+                dispatch(addCategory(data));
+                setCategoryName('');
+            }
+        } catch (e) {
+            console.log(`addCategoryData ${e.message}`);
         }
     }
 
-    async function editCategory(category){
-      const data =  await updateCategory(category,id)
-      loadData();
-      toast.success('Update category successfully')
-      setCategoryName('')
-      setUpdate(false);
+    async function editCategory(category) {
+        const data = await updateCategory(category, id);
+        loadData();
+        toast.success('Update category successfully');
+        setCategoryName('');
+        setUpdate(false);
     }
 
-    return (
-         <div className='flex justify-evenly'>
-            <Toaster/>
-                    <div className=' flex flex-col justify-evenly w-90 h-50 p-1 border border-gray-300 rounded-[5px] bg-white'>
-                       <div>
-                             <h1 className='font-bold ml-1'>Add New Category</h1>
-                             <p className='text-[10px] font-semibold text-gray-400'>create a new  food category for your menu</p>
-                       </div>
-                        <div>
-                            <p className='font-bold m-1 text-[12px]'>Category Name</p>
-                            <input 
-                             value={categoryName}
-                             onChange={(e) => setCategoryName(e.target.value)}
-                            className='w-full h-10 border-2 p-1 border-gray-200 focus:outline-none focus:border-amber-500   placeholder:p-2'
-                            type='text' placeholder='Enter category name'  />
-                        </div>
-                        <button 
-                        onClick={addCategoryData}
-                        className='w-full h-10 bg-amber-500 mt-1 text-[13px] text-white font-semibold cursor-pointer active:bg-amber-800'>{(isUpdate) ? 'Update Category' : 'Add Product'}</button>
-                    </div>
-                     <div className=' flex flex-col  w-110  p-1 border border-gray-300 rounded-[5px] bg-white'>
-                        <h1 className='font-bold ml-1'>Category List</h1>
-                        <div>
-                            <div className={'h-7 w-full bg-gray-100 flex justify-between items-center px-2 font-bold text-[10px]'}>
-                                <p>#</p>
-                                <p>Category Name</p>
-                                <p>Action</p>
-                            </div>
-                            {
-                                category?.map((category , index) => (<div className='h-10 w-full border border-gray-100 m-1  flex justify-between items-center px-2 text-[10px]' key={category._id}>
-                                    <p>{index+1}</p>
-                                    <p className='font-bold'>{category.categoryName}</p>
-                                     <div className='flex justify-between items-center w-10'>
-                                    <button
-                                    onClick={() => handleDelete(category._id)}
-                                    className='cursor-pointer'
-                                    ><i className="ri-delete-bin-7-line text-red-600 text-[15px]"></i></button> 
-                                    <button 
-                                    className='cursor-pointer'
-                                    onClick={() =>handleCategoryUpdate(category._id,category.categoryName)}><i className="ri-pencil-line text-blue-500 text-[15px]"></i></button>  
-                                    </div>
-                                </div>))
-                            }
-                        </div>
-                    </div>
-              </div>
-    )
-    function handleCategoryUpdate(id,categoryName){
-        console.log('is tab')
-        setUpdate(true)
+    function handleCategoryUpdate(id, categoryName) {
+        console.log('is tab');
+        setUpdate(true);
         setId(id);
         setCategoryName(categoryName);
     }
 
-    async function handleDelete(id){
+    async function handleDelete(id) {
         await deleteCategory(id);
-        toast.success('Delete category successfully')
+        toast.success('Delete category successfully');
         loadData();
     }
+
+    return (
+
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full p-4">
+
+            <Toaster position="top-right" />
+
+            {/* Add Category Form */}
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+
+                <div className="mb-7">
+
+                    <div className="flex items-center gap-3">
+
+                        <div className="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center">
+                            <i className="ri-list-check-2 text-2xl text-amber-600"></i>
+                        </div>
+
+                        <div>
+                            <h1 className="text-2xl font-bold text-gray-800">
+                                {isUpdate ? 'Update Category' : 'Add New Category'}
+                            </h1>
+
+                            <p className="text-sm text-gray-500">
+                                Create and manage your food categories
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div className="flex flex-col gap-5">
+
+                    {/* Category Name */}
+
+                    <div>
+
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                            Category Name
+                        </label>
+
+                        <div className="relative">
+
+                            <i className="ri-price-tag-3-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+
+                            <input
+                                value={categoryName}
+                                onChange={(e) => setCategoryName(e.target.value)}
+                                className="w-full h-12 pl-10 pr-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                                type="text"
+                                placeholder="Enter category name"
+                            />
+
+                        </div>
+
+                    </div>
+
+
+                    {/* Submit Button */}
+
+                    <button
+                        type="button"
+                        onClick={addCategoryData}
+                        className="w-full h-12 mt-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white font-semibold flex items-center justify-center gap-2 shadow-md shadow-amber-100 transition-all cursor-pointer"
+                    >
+
+                        <i className={`text-xl ${isUpdate ? 'ri-edit-line' : 'ri-add-line'}`}></i>
+
+                        {isUpdate ? 'Update Category' : 'Add Category'}
+
+                    </button>
+
+
+                    {/* Cancel Update */}
+
+                    {isUpdate && (
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setUpdate(false);
+                                setCategoryName('');
+                            }}
+                            className="w-full h-10 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold transition cursor-pointer"
+                        >
+                            Cancel
+                        </button>
+
+                    )}
+
+                </div>
+
+            </div>
+
+
+
+            {/* Category List */}
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+
+                {/* Header */}
+
+                <div className="flex items-center justify-between mb-6">
+
+                    <div>
+
+                        <h1 className="text-2xl font-bold text-gray-800">
+                            Category List
+                        </h1>
+
+                        <p className="text-sm text-gray-500 mt-1">
+                            Manage your food categories
+                        </p>
+
+                    </div>
+
+
+                    <div className="min-w-12 h-12 px-3 rounded-xl bg-amber-100 text-amber-700 font-bold text-lg flex items-center justify-center">
+                        {category.length}
+                    </div>
+
+                </div>
+
+
+                {/* Category Table */}
+
+                <div className="overflow-x-auto">
+
+                    <table className="w-full min-w-[350px] text-left">
+
+                        <thead>
+
+                            <tr className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+
+                                <th className="p-4 rounded-l-xl">#</th>
+
+                                <th className="p-4">Category Name</th>
+
+                                <th className="p-4 rounded-r-xl text-center">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {category?.map((category, index) => (
+
+                                <tr
+                                    key={category._id}
+                                    className="border-b border-gray-100 hover:bg-amber-50/40 transition"
+                                >
+
+                                    <td className="p-4 text-sm text-gray-500">
+                                        {index + 1}
+                                    </td>
+
+
+                                    <td className="p-4">
+
+                                        <div className="flex items-center gap-3">
+
+                                            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+
+                                                <i className="ri-restaurant-2-line text-xl text-amber-600"></i>
+
+                                            </div>
+
+                                            <span className="font-semibold text-sm text-gray-700">
+                                                {category.categoryName}
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    {/* Actions */}
+
+                                    <td className="p-4">
+
+                                        <div className="flex justify-center items-center gap-2">
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDelete(category._id)}
+                                                className="w-9 h-9 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition cursor-pointer"
+                                                title="Delete Category"
+                                            >
+                                                <i className="ri-delete-bin-7-line text-lg"></i>
+                                            </button>
+
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handleCategoryUpdate(category._id, category.categoryName)}
+                                                className="w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-500 flex items-center justify-center transition cursor-pointer"
+                                                title="Edit Category"
+                                            >
+                                                <i className="ri-pencil-line text-lg"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            ))}
+
+                        </tbody>
+
+                    </table>
+
+
+                    {/* Empty State */}
+
+                    {category.length === 0 && (
+
+                        <div className="w-full min-h-64 flex flex-col items-center justify-center text-center">
+
+                            <div className="w-20 h-20 rounded-full bg-amber-50 flex items-center justify-center mb-4">
+
+                                <i className="ri-folder-open-line text-4xl text-amber-500"></i>
+
+                            </div>
+
+                            <h2 className="text-lg font-semibold text-gray-700">
+                                No Categories Found
+                            </h2>
+
+                            <p className="text-sm text-gray-400 mt-1">
+                                Add your first food category to get started.
+                            </p>
+
+                        </div>
+
+                    )}
+
+                </div>
+
+            </div>
+
+        </div>
+    );
 }
 
 export default AddCategory;
